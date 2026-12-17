@@ -2,85 +2,37 @@
 layout: page
 permalink: /research/
 title: Research
-description: 
+description:
 nav: true
 nav_order: 6
 ---
-My research interests lie in the intersection of data mining, natural language processing, and machine learning, with a strong focus on democratizing AI for broader accessibility. In particular, my research projects are:
 
-**Parameter-efficient Learning**: Large-scale deep learning models have achieved success in numerous applications. However, large-scale models introduce significant computational complexity and demand extensive storage resources, which hinders model development, particularly for edge devices and latency-sensitive applications. Therefore, it is crucial to explore methods for learning parameter-efficient representations that can reduce computational complexity and storage consumption, thereby facilitating model development.
+Language models are increasingly asked to work with knowledge that is specialized, private, or changing, and to produce outputs whose quality cannot be checked against a single correct answer. The strongest systems meet these demands with models, compute, and data that most universities, hospitals, and small companies cannot afford. My research in natural language processing, data mining, and machine learning works toward one goal: **language models that remain reliable when compute and data are limited**. It follows three lines.
 
-* RoseLoRA: Row and Column-wise Sparse Low-rank Adaptation of Pre-trained Language Model for Knowledge Editing and Fine-tuning. EMNLP'24
+**Updating what a model knows.** When a model's knowledge is stale or wrong, how can we edit or adapt it precisely without retraining? Our work controls where an update goes, how it is trained, and what form it takes, so that an edit does not spill over to unrelated knowledge and the model can reason with the new fact.
 
-* LightLT: a Lightweight Representation Quantization Framework for Long-tail Data. ICDE'24
+- RoseLoRA (EMNLP'24): row- and column-wise sparse low-rank updates for knowledge editing and fine-tuning.
+- BaFT (ICLR'25): basis-level representation fine-tuning for scalable and continual editing.
+- OverTone (ICML'25): token-level smoothing that mitigates heterogeneous token overfitting in editing.
+- PEANuT (KDD'26): weight-aware neural tweakers that take adaptation beyond linear updates.
 
-* HadSkip: Homotopic and Adaptive Layer Skipping of Pre-trained Language Models for Efficient Inference. EMNLP'23
+**Grounding answers in evidence.** How can a small model search for evidence and reason over it when retrieval is noisy and questions need several hops? We work on cleaner retrieval, robust training, multi-hop planning, and evaluation in the wild.
 
-* LightToken: a Task and Model-agnostic Lightweight Token Embedding Framework for Pre-trained Language Models. KDD'23
+- BlendFilter (EMNLP'24): query generation blending and knowledge filtering.
+- RoseRAG (ACL'25 Findings) and RIMS (COLM'26): preference optimization that makes small models robust to noisy retrieval.
+- Collab-RAG (COLM'25) and AceSearcher (NeurIPS'25 Spotlight): training small models to decompose and solve multi-hop questions.
+- KAMR (COLM'26): knowledge-aligned multi-hop retrieval over knowledge graphs.
+- RAG in the Wild (ACL'26 Findings): evaluating retrieval on a datastore that mixes many knowledge sources.
 
-* A Lightweight Knowledge Graph Embedding Framework for Efficient Inference and Storage. CIKM'21
+**Checking answer quality.** When a task has no single correct answer, how can we tell whether the model did well and turn that judgment into a training signal? We turn task requirements into explicit, checkable rubrics and use them as rewards.
 
-* xLightFM: Extremely Memory-Efficient Factorization Machine. SIGIR'21
+- OpenRubrics (ACL'26): scalable synthetic rubric generation for reward modeling and LLM alignment.
+- Rubric-ARM (ICML'26): alternating reinforcement learning of the rubric generator and the judge.
+- RUBRIC-ARROW (arXiv'26) and ReVeR (arXiv'26): pointwise rubric rewards, with tool-augmented judges that ground verdicts in evidence.
+- SPIRE (ECCV'26): learning a user's unstated design intent for agentic slide generation.
 
-* LightRec: a Memory and Search-Efficient Recommender System. WWW'20
+**Foundations and broader contributions.** The efficiency focus above grows out of my Ph.D. work on compact representations and adaptive inference, including LightToken (KDD'23), HadSkip (EMNLP'23 Findings), and LightLT (ICDE'24). I have also worked on model fairness, where SimFair received the AAAI'23 Distinguished Paper Award, and on federated learning for multilingual models and RLHF.
 
-* Binarized Collaborative Filtering with Distilling Graph Convolutional Network. IJCAI'19
+**Looking ahead.** I plan to combine the three lines into small models that can be updated, grounded in evidence, and checked: models that decide when to answer from their own knowledge, when to retrieve, and when to edit; rubric rewards for long-horizon agents; and reliable AI for scientific problems.
 
-* Adversarial Binary Collaborative Filtering For Implicit Feedback. AAAI'19
-
-* Discrete Ranking-based Matrix Factorization with Self-Paced Learning. KDD'18
-
-**Data-efficient Deep Learning**: Large-scale deep learning models have demonstrated exceptional performance across diverse tasks. Nevertheless, in scenarios characterized by data limitations, such as multilingual or cross-lingual applications, many domains, particularly those involving low-resource languages, face data scarcity. Consequently, models trained on such restricted datasets may exhibit suboptimal performance. Hence, there arises an imperative to investigate strategies for training effective models with minimal data—a crucial necessity for real-world applications.
-
-* BlendFilter: Advancing Retrieval-Augmented Large Language Models via Query Generation Blending and Knowledge Filtering. EMNLP'24
-
-* Macedon: Minimizing Representation Coding Rate Reduction for Cross-Lingual Natural Language Understanding. EMNLP'23
-
-* Macular: a Multi-Task Adversarial Framework for Cross-Lingual Natural Language Understanding. KDD'23
-
-* FedKC: Federated Knowledge Composition for Multilingual Natural Language Understanding. WWW'22
-
-* Multi-modal Emergent Fake News Detection via Meta Neural Process Networks. KDD'21
-
-**Miscellaneous**: I also explore the following topics: interpretable models for medical data mining, model fairness, and knowledge-enhanced language models.
-
-* LIDAO: Towards Limited Interventions for Debiasing (Large) Language Models. ICML'24
-
-* Towards Poisoning Fair Representations. ICLR'24
-
-* SimFair: A Unified Framework for Fairness-Aware Multi-Label Classification. AAAI'23
-
-* InterHG: an Interpretable and Accurate Model for Hypothesis Generation. BIBM'21
-
-* Knowledge-Guided Paraphrase Identification. EMNLP'21
-
-* Fair Classification Under Strict Unawareness. SDM'21
-
-<!-- For now, this page is assumed to be a static description of your courses. You can convert it to a collection similar to `_projects/` so that you can have a dedicated page for each course.
-
-Organize your courses by years, topics, or universities, however you like! -->
-
-
-<!-- 
-
-\textcolor{royalblue}{\textbf{Graduate Teaching Assistant}, Purdue University} 
-\begin{itemize}[labelsep=0.8em, left=0pt,nosep]
-    \item ECE 495: Data Mining Basic Concepts and Techniques \hfill 2022-24 Spring
-    \item ECE 595: Introduction to Data Mining \hfill 2022-24 Fall
-    \item ECE 629: Introduction to Neural Networks \hfill 2022 Fall
-\end{itemize}
-
-
-\textcolor{royalblue}{\textbf{Graduate Student Instructor}, University of Michigan}
-\begin{itemize}[labelsep=0.8em, left=0pt,nosep]
-    \item STATS 426: Introduction to Theoretical Statistics \hfill 2020 Fall
-\end{itemize} -->
-<!-- 
-- Graduate Teaching Assistant
-    - name: Full Name
-      value: Albert Einstein
-    - name: Date of Birth
-      value: 14th March 1879
-    - name: Languages
-      value: English, German
- -->
+See the [publications](/publications/) page for the full list of papers.
