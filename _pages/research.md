@@ -33,6 +33,4 @@ Language models are increasingly asked to work with knowledge that is specialize
 
 **Foundations and broader contributions.** The efficiency focus above grows out of my Ph.D. work on compact representations and adaptive inference, including LightToken (KDD'23), HadSkip (EMNLP'23 Findings), and LightLT (ICDE'24). I have also worked on model fairness, where SimFair received the AAAI'23 Distinguished Paper Award, and on federated learning for multilingual models and RLHF.
 
-**Looking ahead.** I plan to combine the three lines into small models that can be updated, grounded in evidence, and checked: models that decide when to answer from their own knowledge, when to retrieve, and when to edit; rubric rewards for long-horizon agents; and reliable AI for scientific problems.
-
 See the [publications](/publications/) page for the full list of papers.
