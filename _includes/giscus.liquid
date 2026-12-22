@@ -1,32 +1,43 @@
-<div id="giscus_thread" style="max-width: {{ site.max_width }}; margin: 0 auto;">
-  {% if site.giscus.repo %}
+{% assign comments = site.giscus %}
+{% if comments.repo and comments.repo_id and comments.category and comments.category_id %}
+  <section class="blog-discussion" aria-labelledby="discussion">
+    <h2 id="discussion">Discussion</h2>
+    <p>Have questions or thoughts about this work? I'd love to hear from you.</p>
+    <div class="giscus" id="giscus_thread">
+      <a href="https://github.com/{{ comments.repo | escape }}/discussions">Open GitHub Discussions</a>
+    </div>
     <script>
-      let giscusTheme = determineComputedTheme();
-      let giscusAttributes = {
-        src: 'https://giscus.app/client.js',
-        'data-repo': '{{ site.giscus.repo }}',
-        'data-repo-id': '{{ site.giscus.repo_id }}',
-        'data-category': '{{ site.giscus.category }}',
-        'data-category-id': '{{ site.giscus.category_id }}',
-        'data-mapping': '{{ site.giscus.mapping }}',
-        'data-strict': '{{ site.giscus.strict }}',
-        'data-reactions-enabled': '{{ site.giscus.reactions_enabled }}',
-        'data-emit-metadata': '{{ site.giscus.emit_metadata }}',
-        'data-input-position': '{{ site.giscus.input_position }}',
-        'data-theme': giscusTheme,
-        'data-lang': '{{ site.giscus.lang }}',
-        crossorigin: 'anonymous',
-        async: '',
-      };
-
-      let giscusScript = document.createElement('script');
-      Object.entries(giscusAttributes).forEach(([key, value]) => giscusScript.setAttribute(key, value));
-      document.getElementById('giscus_thread').appendChild(giscusScript);
+      (() => {
+        const thread = document.getElementById('giscus_thread');
+        const fallback = thread.querySelector('a');
+        // The reader may switch themes before the lazy iframe finishes loading.
+        thread.addEventListener('load', () => setGiscusTheme(determineComputedTheme()), { capture: true, once: true });
+        // An empty thread is normal. Fall back only when the app lacks access.
+        window.addEventListener('message', (event) => {
+          if (event.origin !== 'https://giscus.app' || event.source !== thread.querySelector('iframe')?.contentWindow) return;
+          const error = event.data?.giscus?.error;
+          if (typeof error === 'string' && error.includes('not installed on this repository')) {
+            thread.replaceChildren(fallback);
+          }
+        });
+      })();
     </script>
-    <noscript>Please enable JavaScript to view the <a href="http://giscus.app/?ref_noscript">comments powered by giscus.</a></noscript>
-  {% else %}
-    {% capture giscus_warning %} > ##### giscus comments misconfigured > Please follow instructions at
-  [http://giscus.app](http://giscus.app) and update your giscus configuration. {: .block-danger } {% endcapture %}
-    {{ giscus_warning | markdownify }}
-  {% endif %}
-</div>
+    <script
+      src="https://giscus.app/client.js"
+      data-repo="{{ comments.repo | escape }}"
+      data-repo-id="{{ comments.repo_id | escape }}"
+      data-category="{{ comments.category | escape }}"
+      data-category-id="{{ comments.category_id | escape }}"
+      data-mapping="{{ comments.mapping }}"
+      data-strict="{{ comments.strict }}"
+      data-reactions-enabled="{{ comments.reactions_enabled }}"
+      data-emit-metadata="{{ comments.emit_metadata }}"
+      data-input-position="{{ comments.input_position }}"
+      data-theme="{{ comments.theme }}"
+      data-lang="{{ comments.lang }}"
+      data-loading="lazy"
+      crossorigin="anonymous"
+      async
+    ></script>
+  </section>
+{% endif %}

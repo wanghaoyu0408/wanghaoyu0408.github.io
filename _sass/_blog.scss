@@ -38,6 +38,20 @@
     text-wrap: balance;
   }
 
+  .blog-discussion {
+    margin-top: 3rem;
+    border-top: 1px solid var(--global-divider-color);
+
+    h2,
+    .giscus {
+      scroll-margin-top: 5rem;
+    }
+
+    @media print {
+      display: none;
+    }
+  }
+
   #markdown-toc {
     margin-block: 1.75rem;
     padding: 1rem 0 1rem 1.5rem;
