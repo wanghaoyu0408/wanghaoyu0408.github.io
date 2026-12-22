@@ -3,6 +3,8 @@ layout: post
 title: How OpenRubrics and Rubric-ARM Teach a Model to Judge
 date: 2026-12-21 23:20:00
 description: What can a preference between two answers teach us about judging a third? We learn to write rubrics from examples, then train the rubric writer and the judge together.
+og_image: /assets/img/blog/openrubrics-rubric-arm/alternating-rl.png
+og_image_alt: Rubric-ARM alternates between training the judge to compare responses and using its decisions to train the rubric generator.
 tags: [reinforcement-learning, reward-modeling]
 ---
 
