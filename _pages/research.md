@@ -4,7 +4,7 @@ permalink: /research/
 title: Research
 description:
 nav: true
-nav_order: 6
+nav_order: 5
 ---
 
 Language models are increasingly asked to work with knowledge that is specialized, private, or changing, and to produce outputs whose quality cannot be checked against a single correct answer. The strongest systems meet these demands with models, compute, and data that most universities, hospitals, and small companies cannot afford. My research in natural language processing, data mining, and machine learning works toward one goal: **language models that remain reliable when compute and data are limited**. It follows three lines.

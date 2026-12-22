@@ -1,0 +1,166 @@
+// Long-form research posts
+.blog-post {
+  max-width: 45rem;
+  margin-inline: auto;
+  --article-accent: color-mix(in srgb, var(--global-theme-color) 70%, var(--global-text-color));
+
+  .post-title {
+    text-wrap: balance;
+  }
+
+  .post-content {
+    font-size: 1.075rem;
+    line-height: 1.7;
+
+    a[href^="https://"]
+    {
+      color: var(--article-accent);
+      text-decoration: underline;
+      text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+      text-underline-offset: 0.16em;
+
+      &:hover,
+      &:focus-visible {
+        text-decoration-color: currentColor;
+      }
+    }
+  }
+
+  h2 {
+    font-size: 1.85rem;
+    margin: 2.25rem 0 0.85rem;
+    text-wrap: balance;
+  }
+
+  #markdown-toc {
+    margin-block: 1.75rem;
+    padding: 1rem 0 1rem 1.5rem;
+    border-block: 1px solid var(--global-divider-color);
+    font-size: 0.95rem;
+    columns: 18rem;
+
+    li {
+      break-inside: avoid;
+    }
+
+    a {
+      color: var(--article-accent);
+    }
+  }
+
+  mjx-container[display="true"] {
+    max-width: 100%;
+    padding-block: 0.25em;
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    margin-block: 1.5rem;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+
+    th,
+    td {
+      font-size: 1rem;
+      padding: 0.55rem 0.7rem;
+      border-bottom: 1px solid var(--global-divider-color);
+    }
+
+    th {
+      background-color: var(--global-code-bg-color);
+    }
+  }
+
+  @media (max-width: 575px) {
+    .post-title {
+      font-size: 2rem;
+    }
+
+    .post-content {
+      font-size: 1rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+    }
+
+    table th,
+    table td {
+      font-size: 0.875rem;
+      padding-inline: 0.25rem;
+    }
+  }
+}
+
+.tally-figure {
+  margin: 2rem auto;
+  break-inside: avoid;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.35rem;
+  }
+
+  figcaption {
+    margin: 0.75rem auto 0;
+    max-width: 45rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+
+    a {
+      color: var(--article-accent);
+      white-space: nowrap;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+  }
+
+  &.tally-compact {
+    max-width: 32rem;
+  }
+
+  // Give the multi-panel figures more room than the text column.
+  @media screen and (min-width: 49rem) {
+    width: min(56rem, 100vw - 4rem);
+    position: relative;
+    left: 50%;
+    margin-inline: 0;
+    transform: translateX(-50%);
+  }
+}
+
+.tally-calculation {
+  margin-block: 1.5rem;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--article-accent);
+  background: var(--global-code-bg-color);
+
+  summary {
+    cursor: pointer;
+    font-weight: 500;
+  }
+
+  p {
+    margin: 0.75rem 0 0;
+  }
+}
+
+// Keep the full benchmark comparisons scrollable inside their disclosures.
+.tally-table {
+  margin-top: 0.75rem;
+  overflow-x: auto;
+
+  table {
+    margin-block: 0;
+    white-space: nowrap;
+  }
+
+  th,
+  td {
+    font-size: 0.9rem;
+    padding: 0.45rem 0.5rem;
+  }
+}
