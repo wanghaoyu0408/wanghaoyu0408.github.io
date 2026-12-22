@@ -30,6 +30,13 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/teaching/";
           },
+        },{id: "nav-blog",
+          title: "Blog",
+          description: "Research notes on language models, learning, and evaluation.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
         },{id: "books-the-godfather",
           title: 'The Godfather',
           description: "",
