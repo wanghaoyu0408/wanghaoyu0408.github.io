@@ -32,6 +32,12 @@
     text-wrap: balance;
   }
 
+  h3 {
+    font-size: 1.35rem;
+    margin: 1.75rem 0 0.85rem;
+    text-wrap: balance;
+  }
+
   #markdown-toc {
     margin-block: 1.75rem;
     padding: 1rem 0 1rem 1.5rem;
@@ -93,7 +99,8 @@
   }
 }
 
-.tally-figure {
+.tally-figure,
+.blog-figure {
   margin: 2rem auto;
   break-inside: avoid;
 
@@ -118,7 +125,8 @@
     }
   }
 
-  &.tally-compact {
+  &.tally-compact,
+  &.blog-compact {
     max-width: 32rem;
   }
 
@@ -132,7 +140,8 @@
   }
 }
 
-.tally-calculation {
+.tally-calculation,
+.blog-details {
   margin-block: 1.5rem;
   padding: 0.75rem 1rem;
   border-left: 3px solid var(--article-accent);
@@ -149,7 +158,8 @@
 }
 
 // Keep the full benchmark comparisons scrollable inside their disclosures.
-.tally-table {
+.tally-table,
+.blog-table {
   margin-top: 0.75rem;
   overflow-x: auto;
 
@@ -163,4 +173,16 @@
     font-size: 0.9rem;
     padding: 0.45rem 0.5rem;
   }
+}
+
+// Keep model names in view while readers scroll through the benchmark columns.
+.blog-table tr > :first-child {
+  position: sticky;
+  left: 0;
+  width: min(12rem, 36vw);
+  min-width: min(12rem, 36vw);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  background: var(--global-bg-color);
+  border-right: 1px solid var(--global-divider-color);
 }
